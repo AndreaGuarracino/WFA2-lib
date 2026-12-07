@@ -13,6 +13,8 @@ CC:=$(CC)
 CPP:=$(CXX)
 
 CC_FLAGS=-Wall -g -fPIE
+# 'make all MARCH=' builds without CPU-specific code
+MARCH?=-march=native
 
 AR=ar
 AR_FLAGS=-rsc
@@ -45,7 +47,7 @@ ifeq ($(BUILD_EXAMPLES),1)
     APPS+=examples
 endif
 
-all: CC_FLAGS+=-O3 -march=native #-flto -ffat-lto-objects
+all: CC_FLAGS+=-O3 $(MARCH) #-flto -ffat-lto-objects
 all: build
 
 debug: build
